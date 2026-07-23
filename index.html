@@ -109,7 +109,10 @@
         <li><strong>Move-In</strong><span>Ready</span></li>
         <li><strong>CM2</strong><span>Zoning</span></li>
       </ul>
-      <a href="#overview" class="btn btn--primary">Explore the Space</a>
+      <div class="hero__actions">
+        <a href="#overview" class="btn btn--primary">Explore the Space</a>
+        <a href="7227-SE-Milwaukie-Retail-for-Lease.pdf" target="_blank" rel="noopener" class="btn btn--outline">View Flyer</a>
+      </div>
     </div>
   </section>
 
@@ -360,6 +363,14 @@
       <p class="footer__disclaimer">The information contained herein has been obtained from sources believed reliable. While we do not doubt its accuracy, we have not verified it and make no guarantee, warranty, or representation about it.</p>
     </div>
   </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous image">&#8249;</button>
+    <img class="lightbox__img" id="lightboxImg" src="" alt="">
+    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next image">&#8250;</button>
+  </div>
 
   <script src="js/main.js"></script>
 </body>

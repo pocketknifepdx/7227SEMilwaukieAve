@@ -35,4 +35,41 @@
 
     sections.forEach(function (s) { observer.observe(s); });
   }
+
+  // Gallery lightbox
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var galleryImgs = Array.prototype.slice.call(document.querySelectorAll('.gallery__item img'));
+  var current = 0;
+
+  function openLightbox(i) {
+    current = i;
+    lightboxImg.src = galleryImgs[i].src;
+    lightboxImg.alt = galleryImgs[i].alt;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  function step(delta) {
+    openLightbox((current + delta + galleryImgs.length) % galleryImgs.length);
+  }
+
+  galleryImgs.forEach(function (img, i) {
+    img.addEventListener('click', function () { openLightbox(i); });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  document.getElementById('lightboxPrev').addEventListener('click', function () { step(-1); });
+  document.getElementById('lightboxNext').addEventListener('click', function () { step(1); });
+  lightbox.addEventListener('click', function (e) {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
 })();
